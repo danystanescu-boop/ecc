@@ -121,6 +121,11 @@
       "args": ["-y", "@upstash/context7-mcp@latest"],
       "description": "Live documentation lookup — use with /docs command and documentation-lookup skill (resolve-library-id, query-docs)."
     },
+    "colab": {
+      "command": "uvx",
+      "args": ["--python", "3.13", "git+https://github.com/googlecolab/colab-mcp@v1.0.2"],
+      "description": "Google Colab MCP (official, opt-in) — lets the agent edit and run cells in a Colab notebook open in your browser, on whatever runtime you selected there (CPU, GPU, TPU). Runs locally only: it opens a browser tab and connects over localhost, so it does not work in cloud or headless sessions. Pick the GPU yourself via Runtime > Change runtime type; paid GPUs burn compute units while connected and availability depends on your plan. Do not put secrets in notebooks. For scripted or headless jobs use Google's google-colab-cli instead. Requires uv."
+    },
     "codescene": {
       "command": "npx",
       "args": ["-y", "@codescene/codehealth-mcp"],
