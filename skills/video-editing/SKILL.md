@@ -187,6 +187,37 @@ npx remotion render src/index.ts VlogComposition output.mp4
 
 See the [Remotion docs](https://www.remotion.dev/docs) for detailed patterns and API reference.
 
+### Free local alternative: HyperFrames
+
+[HyperFrames](https://github.com/heygen-com/hyperframes) (Apache-2.0) renders plain HTML, CSS and JS to MP4. Prefer it over Remotion when the project has no React code, or when Remotion's company license is a blocker. Needs Node.js 22.19+, FFmpeg and Chrome.
+
+```bash
+export HYPERFRAMES_NO_TELEMETRY=1
+npx hyperframes@0.10.71 init my-reel --non-interactive --example blank --resolution portrait --skip-skills
+cd my-reel
+npx hyperframes@0.10.71 check                      # lint, runtime and layout checks
+npx hyperframes@0.10.71 preview                    # show the user before rendering
+npx hyperframes@0.10.71 render -q draft -o out.mp4
+```
+
+- Without `--skip-skills`, `init` installs its own agent skills globally (`~/.agents/skills`, `~/.claude/skills`). Ask the user first.
+- `cloud`, `share` and `--engine heygen` send media to HeyGen. Stay on local commands unless the user agrees.
+
+**Captions (local Whisper):** the default model, `small.en`, is English only. For other languages pass a multilingual model and the language:
+
+```bash
+npx hyperframes@0.10.71 transcribe voice.mp3 --engine whisper --model small --language ro --to srt -o captions.srt
+```
+
+**Voiceover without an API key:**
+
+| Option | Runs | Limits |
+|--------|------|--------|
+| `npx hyperframes@0.10.71 tts` (Kokoro) | Locally; needs `pip install kokoro-onnx soundfile` | English, Spanish, French, Hindi, Italian, Portuguese, Japanese and Chinese only |
+| `uvx edge-tts --voice ro-RO-AlinaNeural --text "..." --write-media voice.mp3` | Microsoft's online service, through an unofficial client | Sends the script to Microsoft, can break without notice, and commercial rights are unclear. Not for confidential scripts or client work |
+
+To match the look of reference reels, use `taste-distillation` rather than asking the model to describe the style. Learn pacing and grade; do not copy footage, music or text.
+
 ## Layer 5: Generated Assets (ElevenLabs / fal.ai)
 
 Generate only what you need. Do not generate the whole video.
